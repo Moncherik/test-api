@@ -1,27 +1,43 @@
-
-Клонируем репу и переходим в папку
-cd test-api
-
-Настройте окружение:
-Скопируйте .env.example в .env и укажите ваш API ключ:
-API_KEY=ваш_ключ
-
-Запустите Docker-контейнеры:
-docker-compose up -d
-
-Установите зависимости и запустите миграции:
-docker-compose exec app composer install
-
-Команды для запуска:
-Синхронизация заказрв
-php artisan sync-orders {dateFrom?} {dateTo?} {limit=500}
-
-Синхронизация продаж
-php artisan sync-sales {dateFrom?} {dateTo?} {limit=500}
-
-Синхронизация поступлений
-php artisan sync-incomes {dateFrom?} {dateTo?} {limit=500}
-
-Синхронизация складов (на текущий день)
-php artisan sync-stocks {dateFrom?}
 # test-api
+
+Тестовое задание: Синхронизация
+данных API
+Данный проект представляет собой backend-приложение на базе Laravel 11, развернутое
+в Docker-контейнерах. Основная задача: сбор и синхронизация данных из API Wildberries
+(Заказы, Продажи, Склады, Доходы) с локальной базой данных MySQL.
+
+🌐 Тестовый стенд (Удаленный сервер)
+Для удобства проверки проект уже развернут на VPS. Все команды синхронизации
+выполнены, база данных наполнена актуальными данными (более 1400 записей).
+
+Параметр Значение
+Host (IP) 213.176.65.134
+DB Port 3306
+Database Name laravel
+Username admin
+Password admin_password_test
+
+🚀 Стек технологий
+● PHP 8.3
+● Laravel 11
+● MySQL 8.0
+● Docker / Docker Compose
+
+🛠 Реализованный функционал
+● Создана архитектура БД (миграции) для хранения данных 
+● Реализованы консольные Artisan-команды для синхронизации:
+○ php artisan sync-orders — получение заказов.
+○ php artisan sync-sales — получение продаж.
+○ php artisan sync-stocks — получение складов.
+○ php artisan sync-income — получение доходов.
+● Реализована работа с API через Guzzle HTTP Client.
+● Настроена обработка пагинации и больших объемов данных.
+
+📦 Локальный запуск
+1. Склонируйте репозиторий.
+2. Подготовьте файл .env (на основе .env.example).
+3. Запустите контейнеры: docker-compose up -d --build.
+4. Установите зависимости: docker-compose exec app composer install.
+5. Выполните миграции: docker-compose exec app php artisan migrate.
+Примечание: Для корректной работы синхронизации локально необходимо указать
+валидный API_KEY в файле .env.
