@@ -24,3 +24,4 @@ php artisan sync-incomes {dateFrom?} {dateTo?} {limit=500}
 
 Синхронизация складов (на текущий день)
 php artisan sync-stocks {dateFrom?}
+# test-api
